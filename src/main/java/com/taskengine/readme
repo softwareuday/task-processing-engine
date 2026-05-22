@@ -1,0 +1,62 @@
+# ⚙️ Custom Backend Task Processing Engine
+
+A professional‑grade Java task processor that demonstrates real‑world concurrency patterns, fault‑tolerant design, and operational observability. Built entirely with core JDK APIs – no frameworks, no magic.
+
+---
+
+## 🎯 Why This Project Matters
+
+Modern backend systems rarely process everything synchronously. Orders, emails, reports, notifications – they all flow through **task queues** and **worker pools**.  
+This project teaches you how to build such a system from scratch, giving you deep insight into the concurrency and resilience primitives that frameworks like Spring Batch, Celery, or Sidekiq use under the hood.
+
+---
+
+## ✅ Requirements — All Fulfilled
+
+| Requirement           | How It’s Implemented |
+|-----------------------|----------------------|
+| **Task queue**        | `BlockingQueue<Task>` (LinkedBlockingQueue) – thread‑safe, blocking produce/consume |
+| **Worker threads**    | `ExecutorService` fixed thread pool – workers continuously pull tasks from the queue |
+| **Retry mechanism**   | `RetryPolicy` class with max retries and exponential backoff – failed tasks are re‑queued after a delay |
+| **Delayed execution** | `ScheduledExecutorService` – tasks can be scheduled to run after a configurable delay |
+| **Logging system**    | Custom `Logger` – thread‑safe, timestamped file‑based logging with immediate flush |
+| **Failure handling**  | Graceful failure captured in `TaskResult`, retries up to a limit, then permanent failure logged |
+| **Metrics collection**| `AtomicInteger` counters for submitted, completed, failed, retried – lock‑free and precise |
+
+---
+
+## 🧱 Concepts Used (and Where to Find Them)
+
+| Concept            | File(s) | Real‑World Usage |
+|--------------------|---------|------------------|
+| **ExecutorService** | `TaskProcessor.java` | Manages a pool of reusable threads – avoids creating/destroying threads for every task (like Tomcat’s thread pool). |
+| **BlockingQueue**   | `TaskQueue.java` | Decouples producers (clients submitting tasks) from consumers (workers). If the queue is full, producers block – natural back‑pressure. |
+| **AtomicInteger**   | `TaskMetrics.java` | Lock‑free counters for high‑frequency metrics – exactly how real APMs track requests per second. |
+| **Synchronization** | `Logger.java` (synchronized block) | Ensures only one thread writes to the log file at a time, preventing garbled output. |
+| **File logging**    | `Logger.java` | Durable, human‑readable logs – essential for debugging production incidents. |
+| **CompletableFuture** | `Task.java`, `Main.java` | Modern asynchronous programming – callers receive a handle to the eventual result without blocking. |
+
+---
+
+## 🏗️ Architecture Overview
+
+┌──────────┐ submit ┌───────────────┐
+│ Client │ ─────────────────> │ TaskQueue │
+│ (Main) │ │ (BlockingQueue)│
+└──────────┘ └───────┬───────┘
+│ take()
+┌─────────▼──────────┐
+│ Worker Threads │ (fixed pool)
+│ (ExecutorService) │
+└──────┬────────────┘
+│ process
+┌──────▼────────────┐
+│ TaskProcessor │
+│ · execute logic │
+│ · handle retries │
+│ · update metrics │
+└──────┬────────────┘
+│ log
+┌──────▼────────────┐
+│ Logger │ → task_engine.log
+└───────────────────┘
