@@ -1,0 +1,41 @@
+[2026-05-22 18:29:35] Task processor started with 4 workers.
+[2026-05-22 18:29:35] Task submitted: Task{id=1, payload='TaskPayload-1', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=1, payload='TaskPayload-1', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=1, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task submitted: Task{id=2, payload='TaskPayload-2', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=2, payload='TaskPayload-2', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=2, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task submitted: Task{id=3, payload='TaskPayload-3', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Task submitted: Task{id=4, payload='TaskPayload-4', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=3, payload='TaskPayload-3', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Processing Task{id=4, payload='TaskPayload-4', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task submitted: Task{id=5, payload='TaskPayload-5', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=5, payload='TaskPayload-5', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=3, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task submitted: Task{id=6, payload='TaskPayload-6', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Task submitted: Task{id=7, payload='TaskPayload-7', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=6, payload='TaskPayload-6', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Processing Task{id=7, payload='TaskPayload-7', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task submitted: Task{id=8, payload='TaskPayload-8', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=5, success=true, message='Completed'}
+[2026-05-22 18:29:35] Processing Task{id=8, payload='TaskPayload-8', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=6, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task submitted: Task{id=9, payload='TaskPayload-9', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Task submitted: Task{id=10, payload='TaskPayload-10', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:35] Processing Task{id=9, payload='TaskPayload-9', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=4, success=true, message='Completed'}
+[2026-05-22 18:29:35] Processing Task{id=10, payload='TaskPayload-10', retries=0, status=PROCESSING}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=9, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=7, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task completed: TaskResult{taskId=10, success=true, message='Completed'}
+[2026-05-22 18:29:35] Task failed, will retry in 1000ms. Task{id=8, payload='TaskPayload-8', retries=1, status=RETRYING} Error: Simulated failure
+[2026-05-22 18:29:35] Delayed task submitted (delay=3000ms): Task{id=11, payload='DelayedTask', retries=0, status=SUBMITTED}
+[2026-05-22 18:29:36] Processing Task{id=8, payload='TaskPayload-8', retries=1, status=PROCESSING}
+[2026-05-22 18:29:36] Task failed, will retry in 2000ms. Task{id=8, payload='TaskPayload-8', retries=2, status=RETRYING} Error: Simulated failure
+[2026-05-22 18:29:38] Processing Task{id=11, payload='DelayedTask', retries=0, status=PROCESSING}
+[2026-05-22 18:29:38] Task failed, will retry in 1000ms. Task{id=11, payload='DelayedTask', retries=1, status=RETRYING} Error: Simulated failure
+[2026-05-22 18:29:38] Processing Task{id=8, payload='TaskPayload-8', retries=2, status=PROCESSING}
+[2026-05-22 18:29:38] Task completed: TaskResult{taskId=8, success=true, message='Completed'}
+[2026-05-22 18:29:39] Processing Task{id=11, payload='DelayedTask', retries=1, status=PROCESSING}
+[2026-05-22 18:29:39] Task completed: TaskResult{taskId=11, success=true, message='Completed'}
+[2026-05-22 18:29:45] Shutdown initiated. Metrics: Metrics[submitted=11, completed=11, failed=0, retried=3]
